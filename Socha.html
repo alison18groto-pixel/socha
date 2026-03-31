@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Socha & Cappelesso | Gestão Jurídica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Syne:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #080c14;
+  --surface: #0e1623;
+  --surface2: #141f33;
+  --surface3: #1a2840;
+  --gold: #c9a84c;
+  --gold2: #e8c87a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-glow: rgba(201,168,76,0.08);
+  --red: #e05252;
+  --red-dim: rgba(224,82,82,0.15);
+  --green: #4caf8a;
+  --green-dim: rgba(76,175,138,0.15);
+  --blue: #5b8dee;
+  --blue-dim: rgba(91,141,238,0.12);
+  --text: #e8eaf0;
+  --text2: #8a9ab5;
+  --text3: #4a5a78;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --r: 10px;
+  --r2: 16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 0%,rgba(201,168,76,0.04) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 100%,rgba(91,141,238,0.04) 0%,transparent 60%);pointer-events:none;z-index:0;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:transparent;} ::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:4px;}
+
+/* ═══ LOGIN ═══ */
+#login-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:2rem;}
+.login-logo{text-align:center;}
+.login-logo .monogram{width:72px;height:72px;border:1px solid var(--gold);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;background:linear-gradient(135deg,var(--surface2),var(--surface3));box-shadow:0 0 40px rgba(201,168,76,0.15);}
+.login-logo .monogram span{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold);}
+.login-logo h1{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--text);font-weight:600;}
+.login-logo p{color:var(--text2);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.15em;margin-top:4px;}
+.login-box{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r2);padding:2.5rem;width:380px;box-shadow:0 30px 60px rgba(0,0,0,0.5);}
+.login-box h3{font-size:1rem;color:var(--text2);margin-bottom:1.8rem;text-align:center;letter-spacing:0.05em;}
+.user-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem;}
+.user-pill{padding:6px 16px;border:1px solid var(--border2);border-radius:50px;font-size:0.75rem;color:var(--text2);cursor:pointer;transition:0.2s;}
+.user-pill:hover,.user-pill.sel{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.lf{margin-bottom:1.2rem;}
+.lf label{display:block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:6px;}
+.lf input{width:100%;padding:0.9rem 1rem;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;transition:0.2s;}
+.lf input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim);}
+.btn-primary{width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold),#a8791e);color:#1a1000;border:none;border-radius:var(--r);font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;cursor:pointer;transition:0.3s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.3);}
+
+/* ═══ SIDEBAR ═══ */
+aside.sidebar{position:fixed;left:0;top:0;width:240px;height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:200;}
+.sb-head{padding:1.8rem 1.5rem;border-bottom:1px solid var(--border);}
+.sb-mono{width:44px;height:44px;background:linear-gradient(135deg,var(--surface2),var(--surface3));border:1px solid var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.sb-mono span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--gold);}
+.sb-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text);line-height:1.2;}
+.sb-sub{font-size:0.6rem;font-weight:700;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase;margin-top:2px;}
+.sb-user{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--gold);}
+.sb-uname{font-size:0.8rem;color:var(--text2);}
+.sb-role{font-size:0.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;}
+nav.sb-nav{padding:1rem 0.8rem;flex:1;overflow-y:auto;}
+.nav-label{font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--text3);padding:0 0.8rem;margin:1rem 0 0.5rem;}
+.mi{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--text2);cursor:pointer;border-radius:8px;transition:0.2s;margin-bottom:2px;font-size:0.82rem;}
+.mi i{width:18px;text-align:center;font-size:0.8rem;}
+.mi:hover{color:var(--text);background:var(--surface2);}
+.mi.active{background:var(--gold-dim);color:var(--gold);font-weight:700;}
+.mi .badge-count{margin-left:auto;background:var(--red);color:white;font-size:0.6rem;padding:2px 6px;border-radius:20px;min-width:20px;text-align:center;}
+.sb-logout{padding:1rem;border-top:1px solid var(--border);}
+.btn-logout{width:100%;padding:8px;background:none;border:1px solid var(--border);border-radius:var(--r);color:var(--text3);font-family:'Syne',sans-serif;font-size:0.72rem;cursor:pointer;transition:0.2s;}
+.btn-logout:hover{border-color:var(--red);color:var(--red);}
+
+/* ═══ MAIN ═══ */
+main.app{margin-left:240px;width:calc(100% - 240px);display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:1.1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--text);}
+.top-meta{display:flex;align-items:center;gap:1.5rem;}
+.top-date{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text3);}
+.page-body{padding:2rem 2.5rem;flex:1;}
+
+/* ═══ SECTIONS ═══ */
+.section{display:none;}
+.section.active{display:block;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ CARDS ═══ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.5rem;}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.card-head h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+
+/* ═══ FORM FIELDS ═══ */
+.f{margin-bottom:1.2rem;}
+.f label{display:block;font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:6px;}
+.f input,.f select,.f textarea{width:100%;padding:0.8rem 1rem;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:'Syne',sans-serif;font-size:0.85rem;outline:none;transition:0.2s;}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim);}
+.f select option{background:var(--surface2);color:var(--text);}
+.f textarea{resize:vertical;min-height:80px;}
+.btn-sm{padding:6px 14px;border:none;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:0.05em;transition:0.2s;}
+.btn-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(201,168,76,0.3);}
+.btn-gold:hover{background:var(--gold);color:#1a1000;}
+.btn-danger{background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);}
+.btn-danger:hover{background:var(--red);color:white;}
+.btn-success{background:var(--green-dim);color:var(--green);border:1px solid rgba(76,175,138,0.3);}
+.btn-success:hover{background:var(--green);color:white;}
+.btn-blue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(91,141,238,0.3);}
+.btn-blue:hover{background:var(--blue);color:white;}
+.btn-full{width:100%;padding:0.95rem;background:linear-gradient(135deg,var(--gold),#a8791e);color:#1a1000;border:none;border-radius:var(--r);font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;cursor:pointer;transition:0.3s;}
+.btn-full:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,168,76,0.3);}
+
+/* ═══ STAT CARDS ═══ */
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.4rem;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--gold),transparent);}
+.stat-card.red::before{background:linear-gradient(90deg,var(--red),transparent);}
+.stat-card.green::before{background:linear-gradient(90deg,var(--green),transparent);}
+.stat-card.blue::before{background:linear-gradient(90deg,var(--blue),transparent);}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;line-height:1;}
+.stat-val.gold{color:var(--gold);}
+.stat-val.red{color:var(--red);}
+.stat-val.green{color:var(--green);}
+.stat-val.blue{color:var(--blue);}
+.stat-lbl{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px;}
+
+/* ═══ PROCESSO CARD ═══ */
+.proc-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:1rem;overflow:hidden;transition:0.2s;}
+.proc-card:hover{border-color:var(--border2);}
+.proc-card.urgent{border-left:3px solid var(--red);}
+.proc-card.warning{border-left:3px solid var(--gold);}
+.proc-card.ok{border-left:3px solid var(--green);}
+.proc-card.archived{border-left:3px solid var(--text3);opacity:0.7;}
+.proc-header{padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
+.proc-client{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text);}
+.proc-title{font-size:0.75rem;color:var(--text2);margin-top:2px;}
+.proc-meta{display:flex;align-items:center;gap:1rem;}
+.countdown-badge{font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:700;padding:5px 12px;border-radius:20px;}
+.cb-urgent{background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);}
+.cb-warn{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.3);}
+.cb-ok{background:var(--green-dim);color:var(--green);border:1px solid rgba(76,175,138,0.3);}
+.cb-archived{background:var(--surface3);color:var(--text3);border:1px solid var(--border);}
+.proc-body{padding:0 1.5rem 1.5rem;display:none;}
+.proc-body.open{display:block;}
+.prog-bar-wrap{margin:1rem 0 0.4rem;}
+.prog-bar-track{height:6px;background:var(--surface3);border-radius:3px;overflow:hidden;margin-top:6px;}
+.prog-bar-fill{height:100%;border-radius:3px;transition:width 0.6s ease;background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.proc-details{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem;}
+.pd{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.8rem;}
+.pd-lbl{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:4px;}
+.pd-val{font-size:0.85rem;color:var(--text);font-weight:500;}
+.proc-actions{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap;}
+.edit-prog-wrap{display:flex;align-items:center;gap:10px;margin-top:0.5rem;}
+.edit-prog-wrap input[type=range]{flex:1;accent-color:var(--gold);}
+.proc-notes{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.8rem;margin-top:0.8rem;font-size:0.8rem;color:var(--text2);line-height:1.6;}
+
+/* ═══ AGENDA ═══ */
+.agenda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.cal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem;}
+.cal-month-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);text-transform:capitalize;margin-bottom:1rem;}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px;}
+.cal-dow div{text-align:center;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);padding:4px 0;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.dc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:0.72rem;border-radius:6px;color:var(--text3);transition:0.15s;}
+.dc.empty{}
+.dc.today{background:var(--surface3);color:var(--text);font-weight:700;}
+.dc.has-task{background:var(--gold-dim);color:var(--gold);font-weight:700;cursor:pointer;border:1px solid rgba(201,168,76,0.3);}
+.dc.has-task:hover{background:var(--gold);color:#1a1000;}
+.dc.is-urgent{background:var(--red-dim)!important;color:var(--red)!important;border:1px solid rgba(224,82,82,0.3)!important;}
+.dc.is-urgent:hover{background:var(--red)!important;color:white!important;}
+.dc.clickable{cursor:pointer;}
+.dc.clickable:hover{background:var(--surface2);}
+
+/* ═══ CRONOGRAMA ═══ */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--gold) 0%,var(--surface3) 100%);}
+.tl-item{position:relative;margin-bottom:1.5rem;padding-left:1rem;}
+.tl-dot{position:absolute;left:-2.4rem;top:0.3rem;width:12px;height:12px;border-radius:50%;background:var(--surface2);border:2px solid var(--gold);}
+.tl-dot.urgent{border-color:var(--red);background:var(--red-dim);}
+.tl-dot.done{border-color:var(--green);background:var(--green);}
+.tl-date{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--text3);margin-bottom:4px;}
+.tl-title{font-size:0.85rem;font-weight:600;color:var(--text);}
+.tl-client{font-size:0.75rem;color:var(--text2);}
+
+/* ═══ ADMIN PANEL ═══ */
+.user-row{display:flex;align-items:center;justify-content:space-between;padding:10px 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;}
+.user-info{display:flex;align-items:center;gap:10px;}
+.u-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:var(--gold);}
+.u-name{font-size:0.85rem;font-weight:600;}
+.u-role{font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;}
+
+/* ═══ CLIENTES ═══ */
+.client-row{display:flex;align-items:center;justify-content:space-between;padding:10px 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;}
+.client-avatar{width:32px;height:32px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--gold);}
+
+/* ═══ MODAL ═══ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;display:none;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r2);padding:2rem;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px rgba(0,0,0,0.6);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1.5rem;color:var(--text);}
+
+/* ═══ TOAST ═══ */
+.toast-wrap{position:fixed;bottom:2rem;right:2rem;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:12px 20px;font-size:0.82rem;color:var(--text);animation:slideIn 0.3s ease;display:flex;align-items:center;gap:10px;min-width:250px;box-shadow:0 8px 24px rgba(0,0,0,0.4);}
+.toast.success{border-left:3px solid var(--green);}
+.toast.error{border-left:3px solid var(--red);}
+.toast.info{border-left:3px solid var(--gold);}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+
+/* ═══ EMPTY STATE ═══ */
+.empty-state{text-align:center;padding:3rem;color:var(--text3);}
+.empty-state i{font-size:2.5rem;margin-bottom:1rem;display:block;opacity:0.4;}
+.empty-state p{font-size:0.85rem;}
+
+/* ═══ SCROLLABLE LIST ═══ */
+.scroll-list{max-height:300px;overflow-y:auto;padding-right:4px;}
+
+/* responsive */
+@media(max-width:900px){
+  .g2,.g3{grid-template-columns:1fr;}
+  .agenda-grid{grid-template-columns:1fr 1fr;}
+  .proc-details{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="login-screen">
+  <div class="login-logo">
+    <div class="monogram"><span>S&amp;C</span></div>
+    <h1>Socha &amp; Cappelesso</h1>
+    <p>Gestão Jurídica</p>
+  </div>
+  <div class="login-box">
+    <h3>Selecione seu perfil</h3>
+    <div class="user-pills" id="login-users"></div>
+    <div class="lf"><label>Senha</label><input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn-primary" onclick="doLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="sb-mono"><span>S&amp;C</span></div>
+    <div class="sb-title">Socha &amp; Cappelesso</div>
+    <div class="sb-sub">Gestão Jurídica</div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar" id="sb-avatar">?</div>
+    <div>
+      <div class="sb-uname" id="sb-uname">—</div>
+      <div class="sb-role" id="sb-role">—</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-label">Principal</div>
+    <div class="mi active" data-sec="dashboard" onclick="navTo(this)"><i class="fas fa-chart-line"></i><span>Dashboard</span></div>
+    <div class="mi" data-sec="processos" onclick="navTo(this)"><i class="fas fa-file-signature"></i><span>Processos</span><span class="badge-count" id="badge-proc" style="display:none">0</span></div>
+    <div class="mi" data-sec="agenda" onclick="navTo(this)"><i class="fas fa-calendar-alt"></i><span>Agenda</span></div>
+    <div class="mi" data-sec="cronograma" onclick="navTo(this)"><i class="fas fa-stream"></i><span>Cronograma</span></div>
+    <div class="nav-label">Gestão</div>
+    <div class="mi" data-sec="clientes" onclick="navTo(this)"><i class="fas fa-user-friends"></i><span>Clientes</span></div>
+    <div class="mi" id="mi-admin" data-sec="admin" onclick="navTo(this)" style="display:none"><i class="fas fa-shield-alt"></i><span>Usuários</span></div>
+  </nav>
+  <div class="sb-logout"><button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair da conta</button></div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="app" id="main-app">
+  <div class="topbar">
+    <span class="page-title" id="page-title">Dashboard</span>
+    <div class="top-meta">
+      <span class="top-date" id="top-date"></span>
+      <button class="btn-sm btn-gold" onclick="openModal('modal-novo-proc')" style="display:flex;align-items:center;gap:6px;"><i class="fas fa-plus"></i> Novo Processo</button>
+    </div>
+  </div>
+  <div class="page-body">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="section active" id="section-dashboard">
+      <div class="g3" style="margin-bottom:1.5rem;" id="dash-stats-row"></div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-head"><h3>Prazos Fatais — Próximos 10 dias</h3></div>
+          <div id="dash-countdown"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Meus Processos em Andamento</h3></div>
+          <div id="dash-my-procs" class="scroll-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROCESSOS ═══ -->
+    <div class="section" id="section-processos">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-head"><h3>Processos Ativos</h3><span id="proc-count" class="btn-sm btn-blue" style="cursor:default;"></span></div>
+        <div id="proc-active-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 style="color:var(--text3);">Arquivo Morto — Concluídos</h3></div>
+        <div id="proc-archived-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ AGENDA ═══ -->
+    <div class="section" id="section-agenda">
+      <div class="agenda-grid" id="agenda-container"></div>
+    </div>
+
+    <!-- ═══ CRONOGRAMA ═══ -->
+    <div class="section" id="section-cronograma">
+      <div class="g2">
+        <div class="card">
+          <div class="card-head"><h3>Linha do Tempo — Prazos</h3></div>
+          <div class="timeline" id="timeline-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Progresso por Processo</h3></div>
+          <div id="prog-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CLIENTES ═══ -->
+    <div class="section" id="section-clientes">
+      <div class="g2">
+        <div class="card">
+          <div class="card-head"><h3>Novo Cliente</h3></div>
+          <div class="f"><label>Nome Completo</label><input type="text" id="c-name" placeholder="Ex: João da Silva"></div>
+          <div class="f"><label>Documento / CPF / CNPJ</label><input type="text" id="c-doc" placeholder="000.000.000-00"></div>
+          <div class="f"><label>Contato / Telefone</label><input type="text" id="c-phone"></div>
+          <div class="f"><label>Email</label><input type="email" id="c-email"></div>
+          <button class="btn-full" onclick="saveClient()">Registrar Cliente</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Base de Clientes</h3></div>
+          <div id="client-list" class="scroll-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADMIN ═══ -->
+    <div class="section" id="section-admin">
+      <div class="g2">
+        <div class="card">
+          <div class="card-head"><h3>Criar Novo Usuário</h3></div>
+          <div class="f"><label>Nome do Advogado</label><input type="text" id="new-user-name" placeholder="Dr. Nome Sobrenome"></div>
+          <div class="f"><label>Perfil</label>
+            <select id="new-user-role">
+              <option value="advogado">Advogado</option>
+              <option value="admin">Administrador</option>
+              <option value="estagiario">Estagiário</option>
+            </select>
+          </div>
+          <div class="f"><label>Senha</label><input type="password" id="new-user-pass" placeholder="Mínimo 4 caracteres"></div>
+          <div class="f"><label>Confirmar Senha</label><input type="password" id="new-user-pass2"></div>
+          <button class="btn-full" onclick="createUser()">Criar Usuário</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Usuários do Sistema</h3></div>
+          <div id="users-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ═══════════ MODAL NOVO PROCESSO ═══════════ -->
+<div class="modal-bg" id="modal-novo-proc">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <h3 style="margin:0;">Novo Processo</h3>
+      <button onclick="closeModal('modal-novo-proc')" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Cliente</label><select id="p-client-sel" onchange="toggleCustomName()"><option value="">-- Avulso --</option></select></div>
+      <div class="f"><label>Nome Avulso</label><input type="text" id="p-custom-name" placeholder="Se não for cliente cadastrado"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Prazo Fatal</label><input type="date" id="p-date"></div>
+      <div class="f"><label>Data de Início do Trabalho</label><input type="date" id="p-start-date"></div>
+    </div>
+    <div class="f"><label>Descrição / Tipo do Ato</label><input type="text" id="p-title" placeholder="Ex: Contestação, Recurso, Petição Inicial..."></div>
+    <div class="f"><label>Anotações Iniciais</label><textarea id="p-notes" placeholder="Detalhes relevantes do processo..."></textarea></div>
+    <div class="f">
+      <label>Progresso Estimado (%)</label>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input type="range" id="p-progress" min="0" max="100" value="0" style="flex:1;accent-color:var(--gold);" oninput="document.getElementById('p-prog-val').textContent=this.value+'%'">
+        <span id="p-prog-val" style="font-family:'DM Mono';font-size:0.85rem;color:var(--gold);min-width:40px;">0%</span>
+      </div>
+    </div>
+    <button class="btn-full" onclick="saveProcess()">Salvar Processo</button>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL VER PROCESSO ═══════════ -->
+<div class="modal-bg" id="modal-view-proc">
+  <div class="modal" id="modal-view-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <h3 style="margin:0;" id="view-title">Processo</h3>
+      <button onclick="closeModal('modal-view-proc')" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="view-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL AGENDAR DATA ═══════════ -->
+<div class="modal-bg" id="modal-agendar">
+  <div class="modal" style="width:420px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <h3 style="margin:0;">Criar Processo nesta data</h3>
+      <button onclick="closeModal('modal-agendar')" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="color:var(--text2);margin-bottom:1.5rem;font-size:0.85rem;">Prazo fatal: <strong id="agendar-date-lbl" style="color:var(--gold);"></strong></p>
+    <div class="f"><label>Cliente</label><select id="ag-client-sel"><option value="">-- Avulso --</option></select></div>
+    <div class="f"><label>Nome Avulso</label><input type="text" id="ag-custom-name"></div>
+    <div class="f"><label>Descrição</label><input type="text" id="ag-title" placeholder="Tipo do ato..."></div>
+    <input type="hidden" id="ag-date">
+    <button class="btn-full" onclick="saveFromAgenda()">Criar Processo</button>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST CONTAINER ═══════════ -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ═══════════ FIREBASE & APP LOGIC ═══════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, setDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const cfg = {
+  apiKey:"AIzaSyDzJ8gd69GUOKOqeR0slMb9AT-Ye5ODoJA",
+  authDomain:"socha-e-capelleso.firebaseapp.com",
+  projectId:"socha-e-capelleso",
+  storageBucket:"socha-e-capelleso.firebasestorage.app",
+  messagingSenderId:"51940671244",
+  appId:"1:51940671244:web:1cd9627c86296e25855329"
+};
+const app = initializeApp(cfg);
+const db = getFirestore(app);
+
+let clients = [], processes = [], users = [], currentUser = null;
+
+/* ═══ AUTH / USERS ═══ */
+window.doLogin = async () => {
+  const sel = document.querySelector('.user-pill.sel');
+  if(!sel){toast('Selecione um usuário','error');return;}
+  const pass = document.getElementById('login-pass').value;
+  const uid = sel.dataset.uid;
+  const user = users.find(u=>u.id===uid);
+  if(!user){toast('Usuário não encontrado','error');return;}
+  if(user.pass !== pass){toast('Senha incorreta','error');return;}
+  currentUser = user;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-app').style.display='flex';
+  document.getElementById('sb-avatar').textContent = user.name.charAt(0).toUpperCase();
+  document.getElementById('sb-uname').textContent = user.name;
+  document.getElementById('sb-role').textContent = user.role;
+  if(user.role==='admin') document.getElementById('mi-admin').style.display='flex';
+  startSync();
+};
+
+window.logout = () => {
+  currentUser = null;
+  location.reload();
+};
+
+async function loadUsers(){
+  const snap = await getDocs(collection(db,'users'));
+  users = snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(users.length===0){
+    // seed default admin
+    await setDoc(doc(db,'users','admin1'),{name:'Dr. Alison Socha',role:'admin',pass:'123'});
+    await setDoc(doc(db,'users','admin2'),{name:'Dr. Cappelesso',role:'admin',pass:'123'});
+    users = [{id:'admin1',name:'Dr. Alison Socha',role:'admin',pass:'123'},{id:'admin2',name:'Dr. Cappelesso',role:'admin',pass:'123'}];
+  }
+  renderLoginUsers();
+}
+
+function renderLoginUsers(){
+  document.getElementById('login-users').innerHTML = users.map(u=>
+    `<div class="user-pill" data-uid="${u.id}" onclick="selectUser(this)">${u.name.split(' ').slice(0,2).join(' ')}</div>`
+  ).join('');
+}
+
+window.selectUser = (el) => {
+  document.querySelectorAll('.user-pill').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+};
+
+window.createUser = async () => {
+  if(currentUser?.role!=='admin'){toast('Sem permissão','error');return;}
+  const name=document.getElementById('new-user-name').value.trim();
+  const role=document.getElementById('new-user-role').value;
+  const pass=document.getElementById('new-user-pass').value;
+  const pass2=document.getElementById('new-user-pass2').value;
+  if(!name||!pass){toast('Preencha todos os campos','error');return;}
+  if(pass!==pass2){toast('Senhas não conferem','error');return;}
+  if(pass.length<4){toast('Senha muito curta','error');return;}
+  const id='user_'+Date.now();
+  await setDoc(doc(db,'users',id),{name,role,pass});
+  toast(`Usuário ${name} criado!`,'success');
+  document.getElementById('new-user-name').value='';
+  document.getElementById('new-user-pass').value='';
+  document.getElementById('new-user-pass2').value='';
+  await loadUsers();
+  renderUsersAdmin();
+};
+
+function renderUsersAdmin(){
+  document.getElementById('users-list').innerHTML = users.map(u=>`
+    <div class="user-row">
+      <div class="user-info">
+        <div class="u-avatar">${u.name.charAt(0)}</div>
+        <div>
+          <div class="u-name">${u.name}</div>
+          <div class="u-role">${u.role}</div>
+        </div>
+      </div>
+      ${u.id!==currentUser?.id ? `<button class="btn-sm btn-danger" onclick="deleteUser('${u.id}')"><i class="fas fa-trash"></i></button>` : '<span style="font-size:0.7rem;color:var(--text3);">você</span>'}
+    </div>
+  `).join('');
+}
+
+window.deleteUser = async (id) => {
+  if(!confirm('Excluir usuário?')) return;
+  await deleteDoc(doc(db,'users',id));
+  await loadUsers(); renderUsersAdmin(); toast('Usuário removido','info');
+};
+
+/* ═══ SYNC ═══ */
+function startSync(){
+  onSnapshot(collection(db,'clients'), snap=>{
+    clients = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderClients(); updateClientSelects();
+  });
+  onSnapshot(query(collection(db,'deadlines'),orderBy('dueDate','asc')), snap=>{
+    processes = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderProcesses(); renderDashboard(); renderCronograma();
+  });
+  renderUsersAdmin();
+}
+
+/* ═══ CLIENTS ═══ */
+window.saveClient = async () => {
+  const name=document.getElementById('c-name').value.trim();
+  if(!name){toast('Informe o nome','error');return;}
+  await addDoc(collection(db,'clients'),{
+    name, doc:document.getElementById('c-doc').value,
+    phone:document.getElementById('c-phone').value,
+    email:document.getElementById('c-email').value
+  });
+  ['c-name','c-doc','c-phone','c-email'].forEach(id=>document.getElementById(id).value='');
+  toast('Cliente registrado!','success');
+};
+
+function renderClients(){
+  document.getElementById('client-list').innerHTML = clients.length ? clients.map(c=>`
+    <div class="client-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="client-avatar">${c.name.charAt(0)}</div>
+        <div>
+          <div style="font-size:0.85rem;font-weight:600;">${c.name}</div>
+          <div style="font-size:0.7rem;color:var(--text3);">${c.doc||''} ${c.phone?'· '+c.phone:''}</div>
+        </div>
+      </div>
+      <button class="btn-sm btn-danger" onclick="deleteClient('${c.id}')"><i class="fas fa-trash"></i></button>
+    </div>`).join('') : '<div class="empty-state"><i class="fas fa-user-friends"></i><p>Nenhum cliente cadastrado</p></div>';
+}
+
+window.deleteClient = async (id) => {
+  if(!confirm('Excluir cliente?')) return;
+  await deleteDoc(doc(db,'clients',id));
+  toast('Cliente removido','info');
+};
+
+function updateClientSelects(){
+  const opts = '<option value="">-- Avulso --</option>'+clients.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+  ['p-client-sel','ag-client-sel'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.innerHTML=opts;
+  });
+}
+
+/* ═══ PROCESSES ═══ */
+window.toggleCustomName = () => {
+  const sel=document.getElementById('p-client-sel');
+  const cn=document.getElementById('p-custom-name');
+  cn.disabled=sel.value!==''; cn.style.opacity=sel.value!==''?'0.4':'1';
+};
+
+window.saveProcess = async () => {
+  const client=document.getElementById('p-client-sel').value||document.getElementById('p-custom-name').value.trim();
+  const date=document.getElementById('p-date').value;
+  if(!client||!date){toast('Informe Cliente e Prazo!','error');return;}
+  await addDoc(collection(db,'deadlines'),{
+    client, title:document.getElementById('p-title').value||'Ato Processual',
+    dueDate:date, startDate:document.getElementById('p-start-date').value||'',
+    notes:document.getElementById('p-notes').value||'',
+    progress:parseInt(document.getElementById('p-progress').value)||0,
+    status:'active', createdBy:currentUser?.name||'',
+    createdAt: new Date().toISOString().split('T')[0]
+  });
+  closeModal('modal-novo-proc');
+  ['p-title','p-date','p-start-date','p-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-progress').value=0;
+  document.getElementById('p-prog-val').textContent='0%';
+  toast('Processo cadastrado!','success');
+};
+
+window.saveFromAgenda = async () => {
+  const client=document.getElementById('ag-client-sel').value||document.getElementById('ag-custom-name').value.trim();
+  const date=document.getElementById('ag-date').value;
+  if(!client){toast('Informe o cliente','error');return;}
+  await addDoc(collection(db,'deadlines'),{
+    client, title:document.getElementById('ag-title').value||'Ato Processual',
+    dueDate:date, startDate:new Date().toISOString().split('T')[0],
+    notes:'', progress:0, status:'active',
+    createdBy:currentUser?.name||'', createdAt:new Date().toISOString().split('T')[0]
+  });
+  closeModal('modal-agendar');
+  toast('Processo criado!','success');
+};
+
+window.archiveProcess = async (id) => {
+  if(!confirm('Marcar como concluído?')) return;
+  await updateDoc(doc(db,'deadlines',id),{status:'archived'});
+  toast('Arquivado com sucesso!','success');
+};
+
+window.deleteProcess = async (id) => {
+  if(!confirm('Excluir permanentemente?')) return;
+  await deleteDoc(doc(db,'deadlines',id));
+  toast('Processo excluído','info');
+};
+
+window.updateProgress = async (id, val) => {
+  await updateDoc(doc(db,'deadlines',id),{progress:parseInt(val)});
+};
+
+window.saveNotes = async (id) => {
+  const val=document.getElementById('notes-'+id).value;
+  await updateDoc(doc(db,'deadlines',id),{notes:val});
+  toast('Anotação salva!','success');
+};
+
+function getDays(dateStr){
+  const t=new Date(); t.setHours(0,0,0,0);
+  const d=new Date(dateStr+'T00:00:00');
+  return Math.ceil((d-t)/86400000);
+}
+
+function getCountdownBadge(days, archived){
+  if(archived) return `<span class="countdown-badge cb-archived">Concluído</span>`;
+  if(days<0) return `<span class="countdown-badge cb-urgent">VENCIDO ${Math.abs(days)}d</span>`;
+  if(days===0) return `<span class="countdown-badge cb-urgent">VENCE HOJE</span>`;
+  if(days<=3) return `<span class="countdown-badge cb-urgent">⚡ ${days}d</span>`;
+  if(days<=10) return `<span class="countdown-badge cb-warn">${days} dias</span>`;
+  return `<span class="countdown-badge cb-ok">${days} dias</span>`;
+}
+
+function getCardClass(days,status){
+  if(status==='archived') return 'archived';
+  if(days<=3) return 'urgent';
+  if(days<=10) return 'warning';
+  return 'ok';
+}
+
+function buildProcCard(p, index){
+  const days=getDays(p.dueDate);
+  const cls=getCardClass(days,p.status);
+  const badge=getCountdownBadge(days,p.status==='archived');
+  const dueFmt=new Date(p.dueDate+'T12:00:00').toLocaleDateString('pt-BR');
+  const startFmt=p.startDate?new Date(p.startDate+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+  const prog=p.progress||0;
+  const done=100-prog;
+  return `
+  <div class="proc-card ${cls}" id="pcard-${p.id}">
+    <div class="proc-header" onclick="toggleProcCard('${p.id}')">
+      <div>
+        <div class="proc-client">${p.client}</div>
+        <div class="proc-title"><i class="fas fa-gavel" style="margin-right:6px;opacity:0.5;font-size:0.65rem;"></i>${p.title}</div>
+      </div>
+      <div class="proc-meta">
+        ${badge}
+        <i class="fas fa-chevron-down" id="chevron-${p.id}" style="color:var(--text3);font-size:0.7rem;transition:0.2s;"></i>
+      </div>
+    </div>
+    <div class="proc-body" id="pbody-${p.id}">
+      <div class="proc-details">
+        <div class="pd"><div class="pd-lbl">Prazo Fatal</div><div class="pd-val">${dueFmt}</div></div>
+        <div class="pd"><div class="pd-lbl">Início do Trabalho</div><div class="pd-val">${startFmt}</div></div>
+        <div class="pd"><div class="pd-lbl">Criado por</div><div class="pd-val">${p.createdBy||'—'}</div></div>
+        <div class="pd"><div class="pd-lbl">Dias restantes</div><div class="pd-val" style="color:${days<=3?'var(--red)':days<=10?'var(--gold)':'var(--green)'}">${p.status==='archived'?'Concluído':(days<0?'Vencido':days+'d')}</div></div>
+      </div>
+      <div class="prog-bar-wrap">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;">Progresso</span>
+          <span style="font-family:'DM Mono';font-size:0.75rem;color:var(--gold);" id="prog-lbl-${p.id}">${prog}% concluído — ${done}% restante</span>
+        </div>
+        <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${prog}%" id="prog-fill-${p.id}"></div></div>
+        ${p.status==='active'?`<div class="edit-prog-wrap" style="margin-top:8px;">
+          <input type="range" min="0" max="100" value="${prog}" 
+            oninput="document.getElementById('prog-lbl-${p.id}').textContent=this.value+'% concluído — '+(100-this.value)+'% restante';document.getElementById('prog-fill-${p.id}').style.width=this.value+'%'"
+            onchange="updateProgress('${p.id}',this.value)">
+        </div>`:''}
+      </div>
+      ${p.notes||p.status==='active'?`
+      <div style="margin-top:1rem;">
+        <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:6px;">Anotações</div>
+        ${p.status==='active'
+          ?`<textarea id="notes-${p.id}" style="width:100%;padding:0.7rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Syne',sans-serif;font-size:0.8rem;resize:vertical;min-height:70px;outline:none;" onblur="saveNotes('${p.id}')">${p.notes||''}</textarea>`
+          :`<div class="proc-notes">${p.notes||'Sem anotações.'}</div>`}
+      </div>`:''}
+      <div class="proc-actions">
+        ${p.status==='active'?`<button class="btn-sm btn-success" onclick="archiveProcess('${p.id}')"><i class="fas fa-check"></i> Concluir</button>`:''}
+        <button class="btn-sm btn-danger" onclick="deleteProcess('${p.id}')"><i class="fas fa-trash"></i> Excluir</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+window.toggleProcCard = (id) => {
+  const body=document.getElementById('pbody-'+id);
+  const chev=document.getElementById('chevron-'+id);
+  body.classList.toggle('open');
+  chev.style.transform=body.classList.contains('open')?'rotate(180deg)':'rotate(0)';
+};
+
+function renderProcesses(){
+  const active=processes.filter(p=>p.status==='active');
+  const archived=processes.filter(p=>p.status==='archived');
+  document.getElementById('proc-count').textContent=`${active.length} ativo${active.length!==1?'s':''}`;
+  document.getElementById('proc-active-list').innerHTML=active.length?active.map(buildProcCard).join(''):'<div class="empty-state"><i class="fas fa-file-signature"></i><p>Nenhum processo ativo</p></div>';
+  document.getElementById('proc-archived-list').innerHTML=archived.length?archived.map(buildProcCard).join(''):'<div class="empty-state"><i class="fas fa-archive"></i><p>Nenhum processo arquivado</p></div>';
+  // badge sidebar
+  const urgent=active.filter(p=>getDays(p.dueDate)<=10).length;
+  const badge=document.getElementById('badge-proc');
+  badge.textContent=urgent; badge.style.display=urgent?'inline':'none';
+}
+
+/* ═══ DASHBOARD ═══ */
+function renderDashboard(){
+  const active=processes.filter(p=>p.status==='active');
+  const urgent=active.filter(p=>getDays(p.dueDate)<=3).length;
+  const due10=active.filter(p=>getDays(p.dueDate)<=10).length;
+  const archived=processes.filter(p=>p.status==='archived').length;
+  document.getElementById('dash-stats-row').innerHTML=`
+    <div class="stat-card gold"><div class="stat-val gold">${active.length}</div><div class="stat-lbl">Processos Ativos</div></div>
+    <div class="stat-card red"><div class="stat-val red">${urgent}</div><div class="stat-lbl">Urgentes ≤3 dias</div></div>
+    <div class="stat-card green"><div class="stat-val green">${archived}</div><div class="stat-lbl">Concluídos</div></div>
+  `;
+  // countdown: next 10 days
+  const due=active.filter(p=>getDays(p.dueDate)<=10).sort((a,b)=>getDays(a.dueDate)-getDays(b.dueDate));
+  document.getElementById('dash-countdown').innerHTML=due.length?due.map(p=>{
+    const d=getDays(p.dueDate);
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+      <div>
+        <div style="font-size:0.85rem;font-weight:600;">${p.client}</div>
+        <div style="font-size:0.7rem;color:var(--text2);">${p.title}</div>
+      </div>
+      ${getCountdownBadge(d,false)}
+    </div>`;
+  }).join(''):'<div class="empty-state"><i class="fas fa-calendar-check"></i><p>Sem prazos urgentes nos próximos 10 dias</p></div>';
+  // my processes (by current user)
+  const mine=active.filter(p=>p.createdBy===currentUser?.name||currentUser?.role==='admin');
+  document.getElementById('dash-my-procs').innerHTML=mine.length?mine.map(p=>{
+    const prog=p.progress||0;
+    return `<div style="padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:0.85rem;font-weight:600;">${p.client}</span>
+        <span style="font-family:'DM Mono';font-size:0.7rem;color:var(--gold);">${prog}%</span>
+      </div>
+      <div style="font-size:0.7rem;color:var(--text2);margin-bottom:6px;">${p.title}</div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${prog}%"></div></div>
+    </div>`;
+  }).join(''):'<div class="empty-state"><i class="fas fa-folder-open"></i><p>Nenhum processo</p></div>';
+}
+
+/* ═══ CRONOGRAMA ═══ */
+function renderCronograma(){
+  const active=processes.filter(p=>p.status==='active').sort((a,b)=>getDays(a.dueDate)-getDays(b.dueDate));
+  document.getElementById('timeline-list').innerHTML=active.length?active.map(p=>{
+    const d=getDays(p.dueDate);
+    const cls=d<=3?'urgent':'';
+    const dueFmt=new Date(p.dueDate+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+    return `<div class="tl-item">
+      <div class="tl-dot ${cls}"></div>
+      <div class="tl-date">${dueFmt}</div>
+      <div class="tl-title">${p.title}</div>
+      <div class="tl-client">${p.client}</div>
+    </div>`;
+  }).join(''):'<div class="empty-state" style="padding:1rem;"><p>Sem processos ativos</p></div>';
+  document.getElementById('prog-list').innerHTML=active.length?active.map(p=>{
+    const prog=p.progress||0;
+    return `<div style="margin-bottom:1.2rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:0.82rem;font-weight:600;">${p.client}</span>
+        <span style="font-family:'DM Mono';font-size:0.75rem;color:var(--gold);">${prog}%</span>
+      </div>
+      <div style="font-size:0.7rem;color:var(--text2);margin-bottom:6px;">${p.title}</div>
+      <div class="prog-bar-track"><div class="prog-bar-fill" style="width:${prog}%"></div></div>
+    </div>`;
+  }).join(''):'<div class="empty-state"><p>—</p></div>';
+}
+
+/* ═══ AGENDA ═══ */
+window.renderAgenda = () => {
+  const container=document.getElementById('agenda-container');
+  container.innerHTML='';
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let m=0;m<3;m++){
+    const ref=new Date(); ref.setDate(1); ref.setMonth(ref.getMonth()+m);
+    const year=ref.getFullYear(), month=ref.getMonth();
+    const firstDay=new Date(year,month,1).getDay();
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    const monthName=ref.toLocaleString('pt-BR',{month:'long',year:'numeric'});
+    let html=`<div class="cal-box">
+      <div class="cal-month-title">${monthName}</div>
+      <div class="cal-dow"><div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div></div>
+      <div class="cal-days">`;
+    for(let e=0;e<firstDay;e++) html+=`<div class="dc empty"></div>`;
+    for(let d=1;d<=daysInMonth;d++){
+      const dateStr=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const isToday=new Date(dateStr+'T12:00:00').toDateString()===today.toDateString();
+      const tasks=processes.filter(p=>p.dueDate===dateStr&&p.status==='active');
+      const days=getDays(dateStr);
+      let cls='dc';
+      if(isToday) cls+=' today';
+      if(tasks.length>0){
+        cls+=days<=3?' is-urgent':' has-task';
+        html+=`<div class="${cls}" title="${tasks.map(t=>t.client).join(', ')}" onclick="calDayClick('${dateStr}','${tasks[0].id}')">${d}</div>`;
+      } else {
+        cls+=' clickable';
+        html+=`<div class="${cls}" onclick="calDayClickEmpty('${dateStr}')">${d}</div>`;
+      }
+    }
+    html+=`</div></div>`;
+    container.insertAdjacentHTML('beforeend',html);
+  }
+};
+
+window.calDayClick = (dateStr,procId) => {
+  // scroll to process in processos section
+  navTo(document.querySelector('[data-sec="processos"]'));
+  setTimeout(()=>{
+    const el=document.getElementById('pcard-'+procId);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
+      const body=document.getElementById('pbody-'+procId);
+      const chev=document.getElementById('chevron-'+procId);
+      if(!body.classList.contains('open')){body.classList.add('open');chev.style.transform='rotate(180deg)';}
+      el.style.outline='2px solid var(--gold)';
+      setTimeout(()=>el.style.outline='',2000);
+    }
+  },300);
+};
+
+window.calDayClickEmpty = (dateStr) => {
+  document.getElementById('ag-date').value=dateStr;
+  const fmt=new Date(dateStr+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('agendar-date-lbl').textContent=fmt;
+  document.getElementById('ag-custom-name').value='';
+  document.getElementById('ag-title').value='';
+  openModal('modal-agendar');
+};
+
+/* ═══ MODAL ═══ */
+window.openModal = (id) => {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+};
+window.closeModal = (id) => {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+};
+document.querySelectorAll('.modal-bg').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);});
+});
+
+/* ═══ NAV ═══ */
+window.navTo = (el) => {
+  document.querySelectorAll('.mi').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  const sec=el.dataset.sec;
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('section-'+sec).classList.add('active');
+  document.getElementById('page-title').textContent=sec.charAt(0).toUpperCase()+sec.slice(1);
+  if(sec==='agenda') renderAgenda();
+  if(sec==='admin') renderUsersAdmin();
+};
+
+/* ═══ TOAST ═══ */
+window.toast = (msg,type='info') => {
+  const icons={success:'fa-check-circle',error:'fa-times-circle',info:'fa-info-circle'};
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.innerHTML=`<i class="fas ${icons[type]}" style="color:${type==='success'?'var(--green)':type==='error'?'var(--red)':'var(--gold)'}"></i>${msg}`;
+  document.getElementById('toast-wrap').appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+};
+
+/* ═══ DATE HEADER ═══ */
+document.getElementById('top-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+
+/* ═══ INIT ═══ */
+await loadUsers();
+</script>
+</body>
+</html>
