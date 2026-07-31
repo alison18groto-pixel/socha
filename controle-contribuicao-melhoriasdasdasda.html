@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&C Advogados — Controle de Contribuição de Melhoria</title>
+<style>
+  :root{
+    --navy:#1B2340;
+    --navy-2:#242D52;
+    --gold:#C88B4E;
+    --gold-light:#E8D2B8;
+    --cream:#F7F5F0;
+    --card:#FFFFFF;
+    --ink:#1B2340;
+    --slate:#5B6472;
+    --slate-light:#8B92A0;
+    --line:#E4E1D8;
+    --red:#B23A32;
+    --red-bg:#FBEAE8;
+    --amber:#B8791E;
+    --amber-bg:#FBF1DE;
+    --green:#3D7A52;
+    --green-bg:#E8F3EC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Source Sans 3','Segoe UI',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap');
+  h1,h2,h3,.serif{font-family:'Source Serif 4',Georgia,serif;}
+
+  header{
+    background:var(--navy);
+    color:#fff;
+    padding:22px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand .mark{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Source Serif 4',serif;font-weight:600;font-size:17px;color:var(--navy);
+  }
+  .brand h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.2px;}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:var(--gold-light);letter-spacing:.4px;text-transform:uppercase;}
+  .add-btn{
+    background:var(--gold);color:var(--navy);border:none;
+    padding:10px 18px;border-radius:6px;font-weight:600;font-size:14px;
+    cursor:pointer;display:flex;align-items:center;gap:8px;
+  }
+  .add-btn:hover{background:#d69a5c;}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:24px 32px 60px;}
+
+  .summary-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px;}
+  .sum-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px;min-width:150px;flex:1;
+  }
+  .sum-card .n{font-family:'Source Serif 4',serif;font-size:26px;font-weight:600;}
+  .sum-card .l{font-size:12.5px;color:var(--slate);margin-top:2px;}
+  .sum-card.warn .n{color:var(--red);}
+
+  .alerts-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:16px 20px;margin-bottom:26px;
+  }
+  .alerts-panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  .alerts-panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--red);}
+  .alert-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;
+  }
+  .alert-item:first-of-type{border-top:none;}
+  .alert-item .who{font-weight:600;}
+  .alert-item .proc{color:var(--slate);font-size:12.5px;}
+  .badge{
+    padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;
+  }
+  .badge.overdue{background:var(--red-bg);color:var(--red);}
+  .badge.soon{background:var(--amber-bg);color:var(--amber);}
+  .badge.ok{background:var(--green-bg);color:var(--green);}
+  .empty-alerts{color:var(--slate-light);font-size:13px;padding:6px 0;}
+
+  .board{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(230px,1fr));
+    gap:14px;
+    overflow-x:auto;
+  }
+  .column{
+    background:#F1EEE6;border-radius:10px;padding:12px;min-height:120px;
+  }
+  .column-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:4px 6px 12px;
+  }
+  .column-head h3{font-size:13px;margin:0;font-weight:600;color:var(--navy);line-height:1.3;}
+  .column-head .count{
+    background:var(--navy);color:#fff;font-size:11px;font-weight:600;
+    border-radius:20px;padding:1px 8px;
+  }
+  .card{
+    background:var(--card);border-radius:8px;border:1px solid var(--line);
+    padding:12px 13px;margin-bottom:10px;cursor:pointer;
+    border-left:3px solid var(--gold);
+  }
+  .card:hover{border-color:var(--gold);box-shadow:0 2px 6px rgba(27,35,64,.08);}
+  .card .cliente{font-weight:600;font-size:13.5px;margin-bottom:3px;}
+  .card .proc{font-size:11.5px;color:var(--slate);margin-bottom:8px;word-break:break-all;}
+  .card .foot{display:flex;justify-content:space-between;align-items:center;}
+  .card .dias{font-size:11px;color:var(--slate-light);}
+  .col-empty{
+    font-size:12px;color:var(--slate-light);text-align:center;padding:18px 4px;
+  }
+
+  .overlay{
+    position:fixed;inset:0;background:rgba(27,35,64,.45);
+    display:none;align-items:flex-start;justify-content:center;
+    padding:40px 20px;overflow-y:auto;z-index:50;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:12px;max-width:560px;width:100%;
+    padding:26px 28px 28px;
+  }
+  .modal h2{font-size:18px;margin:0 0 18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--slate);margin-bottom:5px;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;
+    font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .field textarea{resize:vertical;min-height:60px;}
+  .field-row{display:flex;gap:12px;}
+  .field-row .field{flex:1;}
+  .field-hint{font-size:11.5px;color:var(--slate-light);margin-top:4px;}
+  .modal-actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+  .btn{
+    padding:9px 16px;border-radius:6px;font-size:13.5px;font-weight:600;
+    cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
+  }
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn.primary:hover{background:var(--navy-2);}
+  .btn.danger{background:none;color:var(--red);border:none;font-weight:600;}
+  .btn.danger:hover{text-decoration:underline;}
+  .close-x{
+    position:absolute;top:18px;right:20px;cursor:pointer;font-size:20px;
+    color:var(--slate-light);background:none;border:none;line-height:1;
+  }
+  .modal{position:relative;}
+  .phase-note{
+    background:var(--gold-light);color:var(--navy);font-size:12px;
+    padding:9px 11px;border-radius:6px;margin-bottom:14px;line-height:1.5;
+  }
+  @media(max-width:1100px){
+    .board{grid-template-columns:repeat(3,minmax(230px,1fr));}
+  }
+  @media(max-width:680px){
+    .board{grid-template-columns:1fr;}
+    header{padding:16px 18px;}
+    .wrap{padding:18px 16px 40px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loginScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 30px;max-width:360px;width:100%;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Source Serif 4',serif;font-weight:600;color:var(--navy);">SC</div>
+      <div>
+        <div style="font-family:'Source Serif 4',serif;font-weight:600;font-size:16px;">SC Advogados Associados</div>
+        <div style="font-size:12px;color:var(--slate);">Controle · Contribuição de Melhoria</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Usuário</label>
+      <input type="text" id="loginEmail" placeholder="Seu usuário" autocapitalize="off" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Senha</label>
+      <input type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password">
+    </div>
+    <div id="loginError" style="color:var(--red);font-size:12.5px;margin-bottom:10px;display:none;"></div>
+    <button class="btn primary" id="btnLogin" style="width:100%;">Entrar</button>
+  </div>
+</div>
+
+<div id="appScreen" style="display:none;">
+<header>
+  <div class="brand">
+    <div class="mark">SC</div>
+    <div>
+      <h1>SC Advogados Associados</h1>
+      <p>Controle · Contribuição de Melhoria</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="add-btn" id="btnNovo">+ Novo processo</button>
+    <button id="btnUsuarios" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 14px;border-radius:6px;font-size:13px;cursor:pointer;">+ Usuário</button>
+    <button id="btnLogout" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 14px;border-radius:6px;font-size:13px;cursor:pointer;">Sair</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="summary-row" id="summaryRow"></div>
+
+  <div class="alerts-panel">
+    <h2><span class="dot"></span>Alertas — próximos 7 dias e atrasados</h2>
+    <div id="alertsList"></div>
+  </div>
+
+  <div class="board" id="board"></div>
+
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close-x" id="btnClose">&times;</button>
+    <h2 id="modalTitle">Novo processo</h2>
+    <div class="phase-note" id="phaseNote" style="display:none;"></div>
+
+    <div class="field">
+      <label>Cliente</label>
+      <input type="text" id="fCliente" placeholder="Nome do cliente">
+    </div>
+    <div class="field">
+      <label>Número do processo</label>
+      <input type="text" id="fProcesso" placeholder="0000000-00.0000.0.00.0000">
+    </div>
+    <div class="field">
+      <label>Fase atual</label>
+      <select id="fFase">
+        <option value="sentenca">Sentença proferida</option>
+        <option value="prazo_recurso">Aguardando prazo de recurso (Município)</option>
+        <option value="segundo_grau">Recurso — 2ª instância</option>
+        <option value="prazo_decisao">Aguardando trânsito da decisão 2º grau</option>
+        <option value="transito">Trânsito em julgado — solicitar ficha financeira</option>
+        <option value="cumprimento">Cumprimento de sentença</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Data da fase atual</label>
+        <input type="date" id="fData">
+      </div>
+      <div class="field">
+        <label>Início do prazo em (dias úteis)</label>
+        <input type="number" id="fDiasCarencia" min="0" value="0">
+      </div>
+      <div class="field">
+        <label>Prazo principal (dias úteis)</label>
+        <input type="number" id="fDiasAlerta" min="1" value="30">
+      </div>
+    </div>
+    <div class="field">
+      <label>Observações</label>
+      <textarea id="fObs" placeholder="Anotações, número da certidão, contatos no município, etc."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn danger" id="btnExcluir" style="display:none;">Excluir processo</button>
+      <div style="display:flex;gap:10px;margin-left:auto;">
+        <button class="btn" id="btnCancelar">Cancelar</button>
+        <button class="btn primary" id="btnSalvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="userOverlay">
+  <div class="modal" style="max-width:420px;">
+    <button class="close-x" id="btnCloseUser">&times;</button>
+    <h2>Novo usuário do sistema</h2>
+    <div class="phase-note" style="display:block;">
+      Crie o acesso de outra pessoa do escritório. Isso não afeta sua sessão atual.
+    </div>
+    <div class="field">
+      <label>Usuário</label>
+      <input type="text" id="fNovoUsuario" placeholder="ex.: joana" autocapitalize="off">
+    </div>
+    <div class="field">
+      <label>Senha</label>
+      <input type="password" id="fNovaSenha" placeholder="Mínimo de 6 caracteres">
+    </div>
+    <div id="userError" style="color:var(--red);font-size:12.5px;margin-bottom:6px;display:none;"></div>
+    <div id="userSuccess" style="color:var(--green);font-size:12.5px;margin-bottom:6px;display:none;"></div>
+    <div class="modal-actions">
+      <div style="display:flex;gap:10px;margin-left:auto;">
+        <button class="btn" id="btnCancelarUsuario">Fechar</button>
+        <button class="btn primary" id="btnCriarUsuario">Criar usuário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {
+  getDatabase, ref, onValue, set, remove
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDzJ8gd69GUOKOqeR0slMb9AT-Ye5ODoJA",
+  authDomain: "socha-e-capelleso.firebaseapp.com",
+  databaseURL: "https://socha-e-capelleso-default-rtdb.firebaseio.com",
+  projectId: "socha-e-capelleso",
+  storageBucket: "socha-e-capelleso.firebasestorage.app",
+  messagingSenderId: "51940671244",
+  appId: "1:51940671244:web:f5ff299e3cefe1fe855329",
+  measurementId: "G-EXVF819KMD"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getDatabase(fbApp);
+
+// PREMISSA: o Firebase Auth exige um e-mail válido para login por senha, mas o
+// escritório quer login por "usuário" simples (ex.: "tauane"). Por isso cada nome de
+// usuário é mapeado internamente para um e-mail fictício neste domínio fixo — o
+// usuário nunca vê isso, só digita o nome de usuário mesmo.
+const DOMINIO_INTERNO = '@sc-controle.app';
+function usuarioParaEmail(usuario){
+  return usuario.trim().toLowerCase().replace(/\s+/g, '') + DOMINIO_INTERNO;
+}
+
+// PREMISSA: só existe UM usuário liberado para se cadastrar sozinho (a conta mestra
+// da Tauane). Essa função roda toda vez que a página carrega e tenta criar essa conta;
+// se ela já existir, o Firebase recusa (auth/email-already-in-use) e isso é ignorado
+// silenciosamente. Não há botão público de "criar conta" — a partir da conta mestra,
+// novas contas só podem ser criadas de dentro do sistema (ver criarUsuarioSecundario).
+async function bootstrapContaMestra(){
+  const usuario = 'tauane';
+  const senha = '080897';
+  const tempApp = initializeApp(firebaseConfig, 'bootstrap-' + Date.now());
+  const tempAuth = getAuth(tempApp);
+  try{
+    await createUserWithEmailAndPassword(tempAuth, usuarioParaEmail(usuario), senha);
+  }catch(e){
+    // já existe, ou outro erro sem impacto no restante do app -> ignora
+  }finally{
+    await deleteApp(tempApp);
+  }
+}
+bootstrapContaMestra();
+
+// PREMISSA: criar um novo usuário usa um app Firebase "secundário" temporário — assim
+// a criação da nova conta NÃO troca a sessão de quem está logado no momento (limitação
+// conhecida do SDK client-side do Firebase Auth, em que criar conta loga com ela).
+async function criarUsuarioSecundario(usuario, senha){
+  const email = usuarioParaEmail(usuario);
+  const tempApp = initializeApp(firebaseConfig, 'novo-usuario-' + Date.now());
+  const tempAuth = getAuth(tempApp);
+  try{
+    await createUserWithEmailAndPassword(tempAuth, email, senha);
+  }finally{
+    await deleteApp(tempApp);
+  }
+}
+
+let currentUid = null;
+let dbRef = null;
+
+const loginScreen = document.getElementById('loginScreen');
+const appScreen = document.getElementById('appScreen');
+const loginError = document.getElementById('loginError');
+
+function showError(msg){
+  loginError.textContent = msg;
+  loginError.style.display = 'block';
+}
+function traduzErro(code){
+  const map = {
+    'auth/invalid-email': 'E-mail inválido.',
+    'auth/user-not-found': 'Usuário não encontrado.',
+    'auth/wrong-password': 'Senha incorreta.',
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/email-already-in-use': 'Este e-mail já está cadastrado.',
+    'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.'
+  };
+  return map[code] || 'Não foi possível entrar. Verifique os dados e tente novamente.';
+}
+
+document.getElementById('btnLogin').addEventListener('click', async () => {
+  loginError.style.display = 'none';
+  const usuario = document.getElementById('loginEmail').value.trim();
+  const senha = document.getElementById('loginSenha').value;
+  if(!usuario || !senha){ showError('Preencha usuário e senha.'); return; }
+  try{
+    await signInWithEmailAndPassword(auth, usuarioParaEmail(usuario), senha);
+  }catch(e){
+    showError(traduzErro(e.code));
+  }
+});
+
+document.getElementById('btnLogout').addEventListener('click', () => {
+  signOut(auth);
+});
+
+// --- Gestão de usuários (só acessível de dentro do sistema, já logado) ---
+const userOverlay = document.getElementById('userOverlay');
+const userError = document.getElementById('userError');
+const userSuccess = document.getElementById('userSuccess');
+
+function closeUserModal(){
+  userOverlay.classList.remove('show');
+  userError.style.display = 'none';
+  userSuccess.style.display = 'none';
+  document.getElementById('fNovoUsuario').value = '';
+  document.getElementById('fNovaSenha').value = '';
+}
+
+document.getElementById('btnUsuarios').addEventListener('click', () => {
+  userOverlay.classList.add('show');
+});
+document.getElementById('btnCloseUser').addEventListener('click', closeUserModal);
+document.getElementById('btnCancelarUsuario').addEventListener('click', closeUserModal);
+userOverlay.addEventListener('click', (e) => {
+  if(e.target.id === 'userOverlay') closeUserModal();
+});
+
+document.getElementById('btnCriarUsuario').addEventListener('click', async () => {
+  userError.style.display = 'none';
+  userSuccess.style.display = 'none';
+  const usuario = document.getElementById('fNovoUsuario').value.trim();
+  const senha = document.getElementById('fNovaSenha').value;
+  if(!usuario || !senha){
+    userError.textContent = 'Preencha usuário e senha.';
+    userError.style.display = 'block';
+    return;
+  }
+  try{
+    await criarUsuarioSecundario(usuario, senha);
+    userSuccess.textContent = `Usuário "${usuario}" criado com sucesso.`;
+    userSuccess.style.display = 'block';
+    document.getElementById('fNovoUsuario').value = '';
+    document.getElementById('fNovaSenha').value = '';
+  }catch(e){
+    userError.textContent = traduzErro(e.code);
+    userError.style.display = 'block';
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if(user){
+    currentUid = user.uid;
+    dbRef = ref(db, 'processosContribuicaoMelhoria/' + currentUid);
+    loginScreen.style.display = 'none';
+    appScreen.style.display = 'block';
+    onValue(dbRef, (snapshot) => {
+      const data = snapshot.val();
+      processos = data ? Object.values(data) : [];
+      render();
+    });
+  } else {
+    currentUid = null;
+    dbRef = null;
+    loginScreen.style.display = 'flex';
+    appScreen.style.display = 'none';
+  }
+});
+
+async function persistAll(){
+  if(!dbRef) return;
+  const obj = {};
+  processos.forEach(p => { obj[p.id] = p; });
+  await set(dbRef, obj);
+}
+
+const FASES = [
+  {id:'sentenca', label:'Sentença proferida', note:'Data em que a sentença de 1º grau saiu. O alerta padrão serve para você revisar se o Município apresentou recurso.'},
+  {id:'prazo_recurso', label:'Aguardando prazo de recurso (Município)', note:'Contagem do prazo recursal do Município. Ajuste os dias do alerta conforme o prazo aplicável ao caso.'},
+  {id:'segundo_grau', label:'Recurso — 2ª instância', note:'Processo em tramitação no 2º grau. Use o alerta para revisões periódicas de movimentação.'},
+  {id:'prazo_decisao', label:'Aguardando trânsito da decisão 2º grau', note:'Saiu decisão do 2º grau. Contagem do prazo para novo recurso antes do trânsito em julgado.'},
+  {id:'transito', label:'Trânsito em julgado — solicitar ficha financeira', note:'Após o trânsito, é hora de pedir ao Município a ficha financeira atualizada do contribuinte.'},
+  {id:'cumprimento', label:'Cumprimento de sentença', note:'Fase final: cumprimento de sentença em andamento (principal + honorários).'}
+];
+
+const HOLIDAYS = {
+  2024: ['01-01', '02-12', '02-13', '03-29', '04-21', '05-01', '05-30', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'],
+  2025: ['01-01', '03-03', '03-04', '04-18', '04-21', '05-01', '06-19', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'],
+  2026: ['01-01', '02-16', '02-17', '04-03', '04-21', '05-01', '06-04', '09-07', '10-12', '11-02', '11-20', '12-25']
+};
+
+function isHoliday(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const dateStr = `${month}-${day}`;
+  return (HOLIDAYS[year] || []).includes(dateStr);
+}
+
+let processos = [];
+let editingId = null;
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+function daysBetween(iso){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(iso+'T00:00:00');
+  return Math.round((d - today) / 86400000);
+}
+function alertDate(p){
+    const graceDays = parseInt(p.diasCarencia) || 0;
+    const deadlineDays = parseInt(p.diasAlerta) || 30;
+    let totalBusinessDays = graceDays + deadlineDays;
+
+    // 1. Find the day the counting starts (first business day after p.data)
+    let currentDate = new Date(p.data + 'T12:00:00Z');
+
+    // According to the rule, counting starts the next business day.
+    currentDate.setDate(currentDate.getDate() + 1);
+    while (true) {
+        const dayOfWeek = currentDate.getDay();
+        if (dayOfWeek !== 0 && dayOfWeek !== 6 && !isHoliday(currentDate)) {
+            break; // Found the first day of the period.
+        }
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    // currentDate is now Day 1. We need to add (totalBusinessDays - 1) more business days.
+    let daysToAdd = totalBusinessDays - 1;
+    if (daysToAdd < 0) daysToAdd = 0;
+
+    while (daysToAdd > 0) {
+        currentDate.setDate(currentDate.getDate() + 1);
+        const dayOfWeek = currentDate.getDay();
+        if (dayOfWeek !== 0 && dayOfWeek !== 6 && !isHoliday(currentDate)) {
+            daysToAdd--;
+        }
+    }
+    return currentDate.toISOString().slice(0, 10);
+}
+function uid(){ return 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2,8); }
+
+function render(){
+  renderSummary();
+  renderAlerts();
+  renderBoard();
+}
+
+function renderSummary(){
+  const total = processos.length;
+  const atrasados = processos.filter(p => daysBetween(alertDate(p)) < 0).length;
+  const proximos7 = processos.filter(p => { const d = daysBetween(alertDate(p)); return d >= 0 && d <= 7; }).length;
+  const cumprimento = processos.filter(p => p.fase === 'cumprimento').length;
+
+  document.getElementById('summaryRow').innerHTML = `
+    <div class="sum-card"><div class="n">${total}</div><div class="l">Processos ativos</div></div>
+    <div class="sum-card warn"><div class="n">${atrasados}</div><div class="l">Alertas atrasados</div></div>
+    <div class="sum-card"><div class="n">${proximos7}</div><div class="l">Vencem em 7 dias</div></div>
+    <div class="sum-card"><div class="n">${cumprimento}</div><div class="l">Em cumprimento de sentença</div></div>
+  `;
+}
+
+function renderAlerts(){
+  const withDates = processos.map(p => ({...p, alerta: alertDate(p), rest: daysBetween(alertDate(p))}))
+    .filter(p => p.rest <= 7)
+    .sort((a,b) => a.rest - b.rest);
+
+  const el = document.getElementById('alertsList');
+  if(withDates.length === 0){
+    el.innerHTML = '<div class="empty-alerts">Nenhum alerta pendente nos próximos 7 dias.</div>';
+    return;
+  }
+  el.innerHTML = withDates.map(p => {
+    let badge;
+    if(p.rest < 0) badge = `<span class="badge overdue">${Math.abs(p.rest)}d atrasado</span>`;
+    else if(p.rest === 0) badge = `<span class="badge overdue">vence hoje</span>`;
+    else badge = `<span class="badge soon">em ${p.rest}d</span>`;
+    const faseLabel = FASES.find(f => f.id === p.fase)?.label || p.fase;
+    return `
+      <div class="alert-item" onclick="openEdit('${p.id}')" style="cursor:pointer;">
+        <div>
+          <div class="who">${escapeHtml(p.cliente)}</div>
+          <div class="proc">${escapeHtml(p.processo)} · ${faseLabel} · alerta ${fmtDate(p.alerta)}</div>
+        </div>
+        ${badge}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBoard(){
+  const board = document.getElementById('board');
+  board.innerHTML = FASES.map(fase => {
+    const items = processos.filter(p => p.fase === fase.id);
+    const cards = items.length === 0
+      ? '<div class="col-empty">Nenhum processo nesta fase.</div>'
+      : items.map(p => {
+          const rest = daysBetween(alertDate(p));
+          let diasLabel;
+          if(rest < 0) diasLabel = `<span style="color:var(--red);font-weight:600;">${Math.abs(rest)}d atrasado</span>`;
+          else diasLabel = `${rest}d p/ alerta`;
+          return `
+            <div class="card" onclick="openEdit('${p.id}')">
+              <div class="cliente">${escapeHtml(p.cliente)}</div>
+              <div class="proc">${escapeHtml(p.processo)}</div>
+              <div class="foot">
+                <span class="dias">${fmtDate(p.data)}</span>
+                <span class="dias">${diasLabel}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+    return `
+      <div class="column">
+        <div class="column-head">
+          <h3>${fase.label}</h3>
+          <span class="count">${items.length}</span>
+        </div>
+        ${cards}
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+
+function openModal(){
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  editingId = null;
+}
+
+function resetForm(){
+  document.getElementById('fCliente').value = '';
+  document.getElementById('fProcesso').value = '';
+  document.getElementById('fFase').value = 'sentenca';
+  document.getElementById('fData').value = new Date().toISOString().slice(0,10);
+  document.getElementById('fDiasCarencia').value = 0;
+  document.getElementById('fDiasAlerta').value = 30;
+  document.getElementById('fObs').value = '';
+  updatePhaseNote();
+}
+
+function updatePhaseNote(){
+  const faseId = document.getElementById('fFase').value;
+  const fase = FASES.find(f => f.id === faseId);
+  const note = document.getElementById('phaseNote');
+  note.style.display = 'block';
+  note.textContent = fase.note;
+}
+
+document.getElementById('fFase').addEventListener('change', updatePhaseNote);
+
+document.getElementById('btnNovo').addEventListener('click', () => {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'Novo processo';
+  document.getElementById('btnExcluir').style.display = 'none';
+  resetForm();
+  openModal();
+});
+
+window.openEdit = function(id){
+  const p = processos.find(x => x.id === id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'Editar processo';
+  document.getElementById('btnExcluir').style.display = 'inline-block';
+  document.getElementById('fCliente').value = p.cliente;
+  document.getElementById('fProcesso').value = p.processo;
+  document.getElementById('fFase').value = p.fase;
+  document.getElementById('fData').value = p.data;
+  document.getElementById('fDiasCarencia').value = p.diasCarencia || 0;
+  document.getElementById('fDiasAlerta').value = p.diasAlerta;
+  document.getElementById('fObs').value = p.obs || '';
+  updatePhaseNote();
+  openModal();
+};
+
+document.getElementById('btnClose').addEventListener('click', closeModal);
+document.getElementById('btnCancelar').addEventListener('click', closeModal);
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if(e.target.id === 'overlay') closeModal();
+});
+
+document.getElementById('btnSalvar').addEventListener('click', async () => {
+  const cliente = document.getElementById('fCliente').value.trim();
+  const processo = document.getElementById('fProcesso').value.trim();
+  const fase = document.getElementById('fFase').value;
+  const data = document.getElementById('fData').value;
+  const diasCarencia = document.getElementById('fDiasCarencia').value;
+  const diasAlerta = document.getElementById('fDiasAlerta').value;
+  const obs = document.getElementById('fObs').value.trim();
+
+  if(!cliente || !processo || !data){
+    alert('Preencha cliente, número do processo e data.');
+    return;
+  }
+
+  if(editingId){
+    const p = processos.find(x => x.id === editingId);
+    Object.assign(p, {cliente, processo, fase, data, diasCarencia, diasAlerta, obs});
+  } else {
+    processos.push({id: uid(), cliente, processo, fase, data, diasCarencia, diasAlerta, obs});
+  }
+  await persistAll();
+  render();
+  closeModal();
+});
+
+document.getElementById('btnExcluir').addEventListener('click', async () => {
+  if(!editingId) return;
+  if(!confirm('Excluir este processo do controle? Esta ação não pode ser desfeita.')) return;
+  processos = processos.filter(x => x.id !== editingId);
+  await persistAll();
+  render();
+  closeModal();
+});
+
+</script>
+</body>
+</html>
